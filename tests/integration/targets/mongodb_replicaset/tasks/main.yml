@@ -75,7 +75,7 @@
     - localhost:3001
     - localhost:3002
     - localhost:3003
-  ignore_errors: yes
+  ignore_errors: true
   register: nochange
 
 - assert:

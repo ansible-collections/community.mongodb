@@ -31,12 +31,12 @@ options:
   db:
     description:
       - The database to work with.
-    required: yes
+    required: true
     type: str
   collection:
     description:
       - The collection to work with.
-    required: yes
+    required: true
     type: str
   required:
     description:

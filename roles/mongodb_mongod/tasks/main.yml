@@ -98,7 +98,7 @@
   ansible.builtin.service:
     name: "{{ mongod_service }}"
     state: started
-    enabled: yes
+    enabled: true
   tags:
     - "mongodb"
     - "setup"

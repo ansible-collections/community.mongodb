@@ -131,7 +131,7 @@ EXAMPLES = '''
     login_user: user
     login_password: secret
     eval: "db.adminCommand('listCollections')"
-    stringify: yes
+    stringify: true
 
 - name: Run the showBuiltinRoles command
   community.mongodb.mongodb_shell:
@@ -144,7 +144,7 @@ EXAMPLES = '''
     login_user: user
     login_password: secret
     file: "/path/to/mongo/file.js"
-    idempotent: yes
+    idempotent: true
 
 - name: Provide a couple of additional cmd args
   community.mongodb.mongodb_shell:
@@ -152,7 +152,7 @@ EXAMPLES = '''
     login_password: secret
     eval: "db.adminCommand('listDatabases')"
     additional_args:
-      verbose: True
+      verbose: true
       networkMessageCompressors: "snappy"
 '''
 

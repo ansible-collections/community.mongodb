@@ -33,7 +33,7 @@ options:
       - List of indexes to create or drop
     type: list
     elements: raw
-    required: yes
+    required: true
   replica_set:
     description:
       - Replica set to connect to (automatically connects to primary for writes).

@@ -30,20 +30,20 @@ options:
       - The username for use in authentication with the Atlas API.
       - Can use API users and tokens (public key is username)
     type: str
-    required: True
+    required: true
     aliases: [apiUsername]
   api_password:
     description:
       - The password for use in authentication with the Atlas API.
       - Can use API users and tokens (private key is password)
     type: str
-    required: True
+    required: true
     aliases: [apiPassword]
   group_id:
     description:
       - Unique identifier for the Atlas project.
     type: str
-    required: True
+    required: true
     aliases: [groupId]
   state:
     description:

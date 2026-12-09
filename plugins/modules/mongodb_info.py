@@ -33,7 +33,7 @@ options:
     - You can use '!' before value (for example, C(!users)) to exclude it from the information.
     - If you pass including and excluding values to the filter, for example, I(filter=!general,users),
       the excluding values, C(!general) in this case, will be ignored.
-    required: no
+    required: false
     type: list
     elements: str
 

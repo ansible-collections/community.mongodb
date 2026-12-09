@@ -160,7 +160,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  ignore_errors: yes
+  ignore_errors: true
 
 - assert:
     that:
@@ -188,7 +188,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -204,7 +204,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -228,7 +228,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -245,7 +245,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "present"
   register: zone
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -262,7 +262,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -279,7 +279,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -307,7 +307,7 @@
       - [{ "zipcode": "30000" }, { "zipcode": "39999" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -333,7 +333,7 @@
     name: "LAX"
     namespace: "records.users"
     state: "absent"
-  check_mode: yes
+  check_mode: true
   register: zone
 
 - assert:
@@ -346,7 +346,7 @@
     name: "LAX"
     namespace: "records.users"
     state: "absent"
-  check_mode: no
+  check_mode: false
   register: zone
 
 - assert:
@@ -359,7 +359,7 @@
     name: "LAX"
     namespace: "records.users"
     state: "absent"
-  check_mode: no
+  check_mode: false
   register: zone
 
 - assert:
@@ -375,7 +375,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "absent"
   register: zone
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -390,7 +390,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "absent"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -405,7 +405,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "absent"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -618,7 +618,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  ignore_errors: yes
+  ignore_errors: true
 
 - assert:
     that:
@@ -650,7 +650,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -668,7 +668,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -686,7 +686,7 @@
       - [{ "zipcode": "11201" }, { "zipcode": "11240" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -705,7 +705,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "present"
   register: zone
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -724,7 +724,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -743,7 +743,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -775,7 +775,7 @@
       - [{ "zipcode": "30000" }, { "zipcode": "39999" }]
     state: "present"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -805,7 +805,7 @@
     name: "LAX"
     namespace: "records.users"
     state: "absent"
-  check_mode: yes
+  check_mode: true
   register: zone
 
 - assert:
@@ -820,7 +820,7 @@
     name: "LAX"
     namespace: "records.users"
     state: "absent"
-  check_mode: no
+  check_mode: false
   register: zone
 
 - assert:
@@ -835,7 +835,7 @@
     name: "LAX"
     namespace: "records.users"
     state: "absent"
-  check_mode: no
+  check_mode: false
   register: zone
 
 - assert:
@@ -853,7 +853,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "absent"
   register: zone
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -870,7 +870,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "absent"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:
@@ -887,7 +887,7 @@
       - [{ "zipcode": "11241" }, { "zipcode": "12000" }]
     state: "absent"
   register: zone
-  check_mode: no
+  check_mode: false
 
 - assert:
     that:

@@ -53,8 +53,8 @@
     login_host: localhost
     login_port: 3002
     ssl: true
-  check_mode: yes
-  ignore_errors: yes
+  check_mode: true
+  ignore_errors: true
 
 - name: Auth is not enabled but this should still work
   community.mongodb.mongodb_stepdown:
@@ -62,13 +62,13 @@
     login_password: '{{ mongodb_admin_password }}'
     login_host: localhost
     login_port: 3001
-  check_mode: yes
+  check_mode: true
 
 - name: This node should be primary - Run stepdown check_mode
   community.mongodb.mongodb_stepdown:
     login_host: localhost
     login_port: 3001
-  check_mode: yes
+  check_mode: true
   register: stepdown
 
 - assert:
@@ -207,8 +207,8 @@
     login_port: 3001
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
-    force: yes
-  check_mode: yes
+    force: true
+  check_mode: true
   register: stepdown
 
 - assert:
@@ -247,7 +247,7 @@
     login_port: 3001
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
-  check_mode: yes
+  check_mode: true
   register: stepdown
 
 - assert:
@@ -262,7 +262,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     secondary_catch_up: 5
-  check_mode: yes
+  check_mode: true
   register: stepdown
 
 - assert:
@@ -278,7 +278,7 @@
     login_password: '{{ mongodb_admin_password }}'
     stepdown_seconds: 10
     secondary_catch_up: 5
-  check_mode: yes
+  check_mode: true
   register: stepdown
 
 - assert:

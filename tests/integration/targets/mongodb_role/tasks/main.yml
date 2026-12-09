@@ -94,7 +94,7 @@
         actions:
           - find
     state: present
-  check_mode: yes
+  check_mode: true
   register: sales_role
 
 - assert:
@@ -135,7 +135,7 @@
         actions:
           - find
     state: present
-  check_mode: no
+  check_mode: false
   register: sales_role
 
 - assert:
@@ -170,7 +170,7 @@
     name: sales
     database: "salesdb"
     state: absent  
-  check_mode: yes
+  check_mode: true
   register: sales_role
 
 - assert:
@@ -208,7 +208,7 @@
     name: sales
     database: "salesdb"
     state: absent  
-  check_mode: no
+  check_mode: false
   register: sales_role
 
 - name: Check MongoDB status on members
@@ -263,7 +263,7 @@
     name: sales
     database: "salesdb"
     state: absent  
-  check_mode: no
+  check_mode: false
   register: sales_role
 
 - assert:
@@ -308,7 +308,7 @@
       - role: "read"
         db: "admin"
     state: present
-  check_mode: no
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -370,8 +370,8 @@
       - role: "read"
         db: "admin"
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -415,8 +415,8 @@
       - role: "read"
         db: "admin"
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -462,8 +462,8 @@
       - role: "read"
         db: "mynewdb"
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -526,8 +526,8 @@
       - role: "read"
         db: "admin"
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -577,8 +577,8 @@
           - "127.0.0.1"
         serverAddress: []
     state: present
-    debug: yes
-  check_mode: yes
+    debug: true
+  check_mode: true
   register: cluster_admin_role
 
 - assert:
@@ -645,8 +645,8 @@
           - "127.0.0.1"
         serverAddress: []
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -716,8 +716,8 @@
           - "192.168.0.1"
         serverAddress: []
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:
@@ -781,8 +781,8 @@
       - role: "read"
         db: "mynewdb"
     state: present
-    debug: yes
-  check_mode: no
+    debug: true
+  check_mode: false
   register: cluster_admin_role
 
 - assert:

@@ -106,7 +106,7 @@
     login_port: 3001
     login_host: "127.0.0.1"
     file: /tmp/auth.js
-    debug: yes
+    debug: true
     mongo_cmd: "auto"
     additional_args:
       tls: ""
@@ -259,7 +259,7 @@
     auth_mechanism: 'MONGODB-X509'
     connection_options:
       - "tlsAllowInvalidHostnames=true"
-  check_mode: yes
+  check_mode: true
   register: another_user
 
 - assert:

@@ -17,7 +17,7 @@
       collection: "contacts"
       required:
         - "email"
-    check_mode: yes
+    check_mode: true
     register: schema
 
   - assert:
@@ -32,7 +32,7 @@
       collection: "contacts"
       required:
         - "email"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -48,7 +48,7 @@
       required:
         - "email"
         - "dob"
-    check_mode: yes
+    check_mode: true
     register: schema
 
   - assert:
@@ -64,7 +64,7 @@
       required:
         - "email"
         - "dob"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -80,7 +80,7 @@
       required:
         - "email"
         - "dob"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -97,7 +97,7 @@
         - "email"
         - "dob"
       level: "moderate"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -115,7 +115,7 @@
         - "dob"
       level: "moderate"
       action: "warn"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -138,7 +138,7 @@
           bsonType: "string"
           enum: ["ACTIVE", "DISABLED"]
           description: "can only be ACTIVE or DISABLED"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -167,7 +167,7 @@
           maximum: 3020
           exclusiveMaximum: false
           description: "must be an integer from 2021 to 3020"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -196,7 +196,7 @@
           maximum: 3020
           exclusiveMaximum: false
           description: "must be an integer from 2021 to 3020"
-    check_mode: no
+    check_mode: false
     register: schema
 
   - assert:
@@ -210,7 +210,7 @@
       db: "rhys"
       collection: "contacts"
       state: "absent"
-    check_mode: yes
+    check_mode: true
     register: schema
 
   - assert:
@@ -255,12 +255,12 @@
           bsonType: "array"
           maxItems: 10
           minItems: 5
-          uniqueItems: yes
+          uniqueItems: true
         email:
           maxLength: 150
           minLength: 5
-      debug: yes
-    check_mode: yes
+      debug: true
+    check_mode: true
     register: schema
 
   - assert:
@@ -294,11 +294,11 @@
           bsonType: "array"
           maxItems: 10
           minItems: 5
-          uniqueItems: yes
+          uniqueItems: true
         email:
           maxLength: 150
           minLength: 5
-      debug: yes
+      debug: true
     register: schema
 
   - assert:
@@ -332,11 +332,11 @@
           bsonType: "array"
           maxItems: 10
           minItems: 5
-          uniqueItems: yes
+          uniqueItems: true
         email:
           maxLength: 150
           minLength: 5
-      debug: yes
+      debug: true
     register: schema
 
   - assert:
@@ -352,7 +352,7 @@
       db: "rhys"
       collection: "contacts"
       state: "absent"
-      debug: yes
+      debug: true
     register: schema
 
   - assert:
@@ -368,7 +368,7 @@
       db: "rhys"
       collection: "contacts"
       state: "absent"
-      debug: no
+      debug: false
     register: schema
 
   - assert:

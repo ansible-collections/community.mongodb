@@ -6,7 +6,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: 3001
-    debug: yes
+    debug: true
     db: "test"
     eval: 'db.hosts.insertOne({"_id": "first_record"})'
     mongo_cmd: "auto"
@@ -23,7 +23,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: 3001
-    debug: yes
+    debug: true
     db: "test"
     eval: 'db.hosts.insertOne({"_id": "first_record"})'
     mongo_cmd: "auto"

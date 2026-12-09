@@ -401,7 +401,7 @@
     - admin_myuser.transformed_output.user == 'myuser'
     - admin_myuser.transformed_output.roles.0.role == 'userAdmin'
     - '''dbAdmin'' not in admin_myuser.transformed_output | string'
-  when: False  # TODO Disable for now
+  when: false  # TODO Disable for now
 
 - name: Add replicaset connectivity test
   community.mongodb.mongodb_user:

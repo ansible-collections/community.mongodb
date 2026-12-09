@@ -72,12 +72,12 @@
     community.mongodb.mongodb_replicaset:
       <<: *mongo_parameters
       replica_set: "{{ current_replicaset }}"
-      reconfigure: yes
+      reconfigure: true
       members:
          - localhost:3001
          - localhost:3002
-      debug: yes
-    check_mode: yes
+      debug: true
+    check_mode: true
     register: rs
 
   - assert:
@@ -105,7 +105,7 @@
     community.mongodb.mongodb_replicaset:
       <<: *mongo_parameters
       replica_set: "{{ current_replicaset }}"
-      reconfigure: yes
+      reconfigure: true
       members:
          - localhost:3001
          - localhost:3002
@@ -156,12 +156,12 @@
     community.mongodb.mongodb_replicaset:
       <<: *mongo_parameters
       replica_set: "{{ current_replicaset }}"
-      reconfigure: yes
+      reconfigure: true
       members:
          - localhost:3001
          - localhost:3002
          - localhost:3004
-    check_mode: yes
+    check_mode: true
     register: rs
 
   - assert:
@@ -172,7 +172,7 @@
     community.mongodb.mongodb_replicaset:
       <<: *mongo_parameters
       replica_set: "{{ current_replicaset }}"
-      reconfigure: yes
+      reconfigure: true
       members:
          - localhost:3001
          - localhost:3002

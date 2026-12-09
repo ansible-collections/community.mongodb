@@ -36,7 +36,7 @@
       community.mongodb.mongodb_replicaset:
         login_host: localhost
         replica_set: rs0
-        validate: yes
+        validate: true
         members:
           - amazon2023:27017
           - debian12:27017

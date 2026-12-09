@@ -36,7 +36,7 @@ options:
     description:
       - Name of the cluster as it appears in Atlas. Once the cluster is created, its name cannot be changed.
     type: str
-    required: True
+    required: true
   mongo_db_major_version:
     description:
       - Version of the cluster to deploy.
@@ -68,7 +68,7 @@ options:
         description:
           - Specifies whether disk auto-scaling is enabled. The default is true.
         aliases: [ "diskGBEnabled" ]
-    required: False
+    required: false
     type: dict
     aliases: [ "autoScaling" ]
   provider_settings:
@@ -77,25 +77,25 @@ options:
       - The available options are specific to the cloud service provider.
     suboptions:
       provider_name:
-        required: True
+        required: true
         type: str
         description:
           - Cloud service provider on which the servers are provisioned.
         aliases: [ "providerName" ]
       region_name:
-        required: True
+        required: true
         type: str
         description:
           - Physical location of your MongoDB cluster.
         aliases: [ "regionName" ]
       instance_size_name:
-        required: True
+        required: true
         type: str
         description:
           - Atlas provides different cluster tiers, each with a default storage capacity and RAM size.
           - The cluster you select is used for all the data-bearing servers in your cluster tier.
         aliases: [ "instanceSizeName" ]
-    required: True
+    required: true
     type: dict
     aliases: [ "providerSettings" ]
   disk_size_gb:
