@@ -3,9 +3,9 @@
   hosts: all
   gather_facts: true
   roles:
-    - role: mongodb_repository
+    - role: community.mongodb.mongodb_repository
       tags: molecule-idempotence-notest
-    - role: mongodb_mongod
+    - role: community.mongodb.mongodb_mongod
       vars:
         db_path: "/data/db"
         bind_ip: '"127.0.0.1,127.0.0.2,{{ ansible_default_ipv4.address }}"'

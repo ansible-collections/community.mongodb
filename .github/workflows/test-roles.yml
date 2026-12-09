@@ -55,10 +55,10 @@ jobs:
         with:
           path: ansible_collections/community/mongodb
 
-      - name: Set up Python ${{ matrix.test_scenario.python_version }}
+      - name: Set up Python ${{ matrix.python_version }}
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ matrix.test_scenario.python_version }}
+          python-version: ${{ matrix.python_version }}
 
       - name: Uninstall existing ansible
         run: sudo apt remove ansible
@@ -101,12 +101,23 @@ jobs:
         env:
           ANSIBLE_ALLOW_BROKEN_CONDITIONALS: 1 
 
-      # TODO - This step is hanging, probably on the first molecule test scenario... check why
-      #- name: Run molecule tests for extra mongodb_mongod scenarios
-      #  run: |
-      #    molecule test --scenario-name custom_db_path && molecule test --scenario-name multiple_bind_ip
-      #  if: ${{ matrix.mongodb_role == 'mongodb_mongod' }}
-      #  working-directory: ansible_collections/community/mongodb/roles/mongodb_mongod
+      - name: Run molecule tests for the mongodb_mongod custom_db_path scenario
+        run: |
+          molecule test --scenario-name custom_db_path
+        if: ${{ matrix.mongodb_role == 'mongodb_mongod' }}
+        timeout-minutes: 30
+        working-directory: ansible_collections/community/mongodb/roles/mongodb_mongod
+        env:
+          ANSIBLE_ALLOW_BROKEN_CONDITIONALS: 1
+
+      - name: Run molecule tests for the mongodb_mongod multiple_bind_ip scenario
+        run: |
+          molecule test --scenario-name multiple_bind_ip
+        if: ${{ matrix.mongodb_role == 'mongodb_mongod' }}
+        timeout-minutes: 30
+        working-directory: ansible_collections/community/mongodb/roles/mongodb_mongod
+        env:
+          ANSIBLE_ALLOW_BROKEN_CONDITIONALS: 1
 
       - name: Run molecule tests for an extra mongodb_config scenario
         run: |
