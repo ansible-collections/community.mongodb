@@ -85,14 +85,14 @@
         that:
           - create_user_check.changed
           - create_user.changed
-          - create_user.diff.after == "state: created\n"
+          - 'create_user.diff.after == "state: created\n"'
           - not create_user_old_params.changed
           - update_user_check.changed
           - update_user.changed
           - "'test2' in update_user.diff.after.roles"
           - not update_user_idempotency.changed
           - delete_user.changed
-          - delete_user.diff.after == "state: absent\n"
+          - 'delete_user.diff.after == "state: absent\n"'
           - not delete_user_idempotency.changed
 
     - name: Bad API credentials fail with the Atlas error

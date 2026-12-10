@@ -59,13 +59,13 @@
         that:
           - create_whitelist_check.changed
           - create_whitelist.changed
-          - create_whitelist.diff.after == "state: created\n"
+          - 'create_whitelist.diff.after == "state: created\n"'
           - not create_whitelist_old_params.changed
           - update_whitelist.changed
           - update_whitelist.diff.after.comment == "ci " ~ atlas_test_id ~ " updated"
           - not update_whitelist_idempotency.changed
           - delete_whitelist.changed
-          - delete_whitelist.diff.after == "state: absent\n"
+          - 'delete_whitelist.diff.after == "state: absent\n"'
           - not delete_whitelist_idempotency.changed
 
   always:
