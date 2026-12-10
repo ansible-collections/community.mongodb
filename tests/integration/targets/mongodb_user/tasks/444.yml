@@ -1,36 +1,54 @@
 ---
 # Copyright 2022, Rhys Campbell <rhyscampbell@bluewin.ch>
 # GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+
+# Since SERVER-72839 (MongoDB 4.4.19 / 5.0.15 / 6.0.5 / 7.0+) mongod refuses to
+# start with TLS enabled unless it is given a CA file (or tlsUseSystemCA).
+# https://github.com/ansible-collections/community.mongodb/issues/634
+#
+# The self-signed certificate is its own CA, so it is passed as the CA file.
+# Clients in this test do not present certificates, so connections without
+# one are allowed. The certificate has localhost in its SAN so that hostname
+# verification passes without tlsAllowInvalidHostnames.
+
 - name: Ensure cert dir exists
-  file:
+  ansible.builtin.file:
     path: /tmp/certs44
     state: directory
     owner: "{{ mongodb_user }}"
     group: "{{ mongodb_user }}"
 
 - name: Generate certs
-  shell: |
+  ansible.builtin.shell: |
     cd /tmp/certs44
-    openssl req -newkey rsa:2048 -new -x509 -days 365 -nodes -out mongodb-cert.crt -keyout mongodb-cert.key -subj "/C=US/ST=Denial/L=Springfield/O=Dis/CN=localhost"
+    openssl req -newkey rsa:2048 -new -x509 -days 365 -nodes \
+      -out mongodb-cert.crt -keyout mongodb-cert.key \
+      -subj "/C=US/ST=Denial/L=Springfield/O=Dis/CN=localhost" \
+      -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
     cat mongodb-cert.key mongodb-cert.crt > mongodb.pem
+    chown {{ mongodb_user }}:{{ mongodb_user }} mongodb-cert.crt mongodb-cert.key mongodb.pem
 
 - name: Set additional options for the mongod (4)
-  set_fact:
+  ansible.builtin.set_fact:
     mongod_storage_engine_opts: "{{ old_mongod_storage_engine_opts }}  \
       --sslMode requireSSL \
-      --sslPEMKeyFile /tmp/certs44/mongodb.pem"
+      --sslPEMKeyFile /tmp/certs44/mongodb.pem \
+      --sslCAFile /tmp/certs44/mongodb-cert.crt \
+      --sslAllowConnectionsWithoutCertificates"
   when: mongodb_version == '4.0'
 
 - name: Set additional options for the mongod (5+)
-  set_fact:
+  ansible.builtin.set_fact:
     mongod_storage_engine_opts: "{{ old_mongod_storage_engine_opts }}  \
       --tlsMode requireTLS \
-      --tlsCertificateKeyFile /tmp/certs44/mongodb.pem"
+      --tlsCertificateKeyFile /tmp/certs44/mongodb.pem \
+      --tlsCAFile /tmp/certs44/mongodb-cert.crt \
+      --tlsAllowConnectionsWithoutCertificates"
   when: mongodb_version == '4.4' or mongodb_version[0] | int >= 5
 
-- include_tasks: mongod_singlenode.yml
+- ansible.builtin.include_tasks: mongod_singlenode.yml
 
-- name: Create admin user with module
+- name: Create admin user with module over TLS
   community.mongodb.mongodb_user:
     login_port: 3001
     database: admin
@@ -39,32 +57,60 @@
     roles: root
     state: present
     ssl: true
-    ssl_ca_certs: /tmp/certs44/mongodb.pem
-    connection_options:
-      - "tlsAllowInvalidHostnames=true"
+    ssl_ca_certs: /tmp/certs44/mongodb-cert.crt
+  register: tls_user
 
-- name: Get admin user
-  #shell: mongo admin --host localhost --port 3001 --ssl --sslCAFile /tmp/certs44/mongodb.pem --sslAllowInvalidHostnames  --username "{{ mongodb_admin_user }}" --password "{{ mongodb_admin_password }}" --eval "printjson(db.getUser('{{ mongodb_admin_user }}'))"
-  mongodb_shell:
+- name: Assert that the admin user was created
+  ansible.builtin.assert:
+    that:
+      - tls_user.changed
+
+- name: Create admin user again over TLS (idempotency)
+  community.mongodb.mongodb_user:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    database: admin
+    name: '{{ mongodb_admin_user }}'
+    password: '{{ mongodb_admin_password }}'
+    roles: root
+    state: present
+    update_password: on_create
+    ssl: true
+    ssl_ca_certs: /tmp/certs44/mongodb-cert.crt
+  register: tls_user_again
+
+- name: Assert that nothing changed
+  ansible.builtin.assert:
+    that:
+      - not tls_user_again.changed
+
+- name: Get admin user over TLS with mongodb_shell
+  community.mongodb.mongodb_shell:
     login_user: "{{ mongodb_admin_user }}"
     login_password: "{{ mongodb_admin_password }}"
     login_port: 3001
-    additional_args:
-      tls: ""
-      tlsCAFile: "/tmp/certs44/mongodb.pem"
-      tlsAllowInvalidHostnames: ""
-      tlsAllowInvalidCertificates: ""
-    eval: "printjson(db.getUser('{{ mongodb_admin_user }}'))"
+    db: admin
+    ssl: true
+    ssl_ca_certs: /tmp/certs44/mongodb-cert.crt
+    eval: "db.getUser('{{ mongodb_admin_user }}')"
     transform: "raw"
     debug: true
-    mongo_cmd: "auto"
   register: admin_myuser
-  #when: mongodb_version == '4.0'
 
-# The above task is not working as expected. See.. https://github.com/ansible-collections/community.mongodb/actions/runs/3077728127/jobs/4972801997
 - name: Assert that user setup is as expected
-  assert:
+  ansible.builtin.assert:
     that:
-    - "'test_root' in admin_myuser.transformed_output | string"
-    - "'root' in admin_myuser.transformed_output | string"
-  when: false  # TODO Disable for now
+      - "'test_root' in admin_myuser.transformed_output | string"
+      - "'root' in admin_myuser.transformed_output | string"
+
+- ansible.builtin.include_tasks: mongod_teardown.yml
+
+- name: Remove certs
+  ansible.builtin.file:
+    path: /tmp/certs44
+    state: absent
+
+- name: Reset mongod_storage_engine_opts
+  ansible.builtin.set_fact:
+    mongod_storage_engine_opts: "{{ old_mongod_storage_engine_opts }}"

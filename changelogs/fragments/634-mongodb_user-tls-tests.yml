@@ -1,0 +1,3 @@
+---
+trivial:
+  - mongodb_user - re-enable the TLS integration tests, now that mongod (since SERVER-72839) needs a CA file to start with TLS (https://github.com/ansible-collections/community.mongodb/issues/634).
