@@ -1,0 +1,76 @@
+name: CI_atlas
+# Integration tests for the MongoDB Atlas modules against a real (free) Atlas
+# project. Credentials come from repository secrets, which GitHub does not give
+# to pull requests from forks, so those are skipped; the unit tests in
+# tests/unit/test_mongodb_atlas.py cover them.
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+# All runs share one Atlas project, so run them one at a time.
+concurrency:
+  group: atlas-integration
+  cancel-in-progress: false
+
+jobs:
+  atlas:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ansible_collections/community/mongodb
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+        with:
+          path: ansible_collections/community/mongodb
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install ansible-core (stable-2.21)
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 3
+          max_attempts: 3
+          command: pip install https://github.com/ansible/ansible/archive/stable-2.21.tar.gz --disable-pip-version-check
+
+      - name: Write Atlas credentials for ansible-test
+        env:
+          MONGODB_ATLAS_API_PROJECT: ${{ secrets.MONGODB_ATLAS_API_PROJECT }}
+          MONGODB_ATLAS_API_USER: ${{ secrets.MONGODB_ATLAS_API_USER }}
+          MONGODB_ATLAS_API_PASSWORD: ${{ secrets.MONGODB_ATLAS_API_PASSWORD }}
+          ATLAS_TEST_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          umask 077
+          python - <<'PY'
+          import json, os
+          config = {
+              "atlas_api_project": os.environ["MONGODB_ATLAS_API_PROJECT"],
+              "atlas_api_user": os.environ["MONGODB_ATLAS_API_USER"],
+              "atlas_api_password": os.environ["MONGODB_ATLAS_API_PASSWORD"],
+              "atlas_test_id": os.environ["ATLAS_TEST_ID"],
+          }
+          missing = [k for k, v in config.items() if not v]
+          if missing:
+              raise SystemExit("Missing Atlas settings: %s" % ", ".join(missing))
+          # JSON is valid YAML, and quotes any special characters safely.
+          with open("tests/integration/integration_config.yml", "w") as f:
+              json.dump(config, f)
+          PY
+
+      - name: Run Atlas integration tests
+        run: ansible-test integration --docker default -v --color mongodb_atlas_user mongodb_atlas_whitelist
+
+      - name: Remove Atlas credentials
+        if: always()
+        run: rm -f tests/integration/integration_config.yml
