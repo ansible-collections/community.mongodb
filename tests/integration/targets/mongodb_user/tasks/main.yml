@@ -431,5 +431,4 @@
 
 - include_tasks: mongod_teardown.yml
 
-# TODO - ssl tests need fixing https://github.com/ansible-collections/community.mongodb/issues/634
-#- include_tasks: 444.yml
+- include_tasks: 444.yml
