@@ -35,7 +35,7 @@
         login_host: localhost
         login_port: 27019
         replica_set: cfg
-        validate: no
+        validate: false
         members:
           - amazon2023:27019
           - debian12:27019

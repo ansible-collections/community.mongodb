@@ -6,7 +6,7 @@
 - name: "assert we complain properly if pymongo is not there"
   debug: msg="{{ lookup('community.mongodb.mongodb', mongodb_parameters ) }}"
   register: result
-  ignore_errors: yes
+  ignore_errors: true
 
 - name: "assert we complain properly if pymongo is not there (assert part)"
   assert:
@@ -22,7 +22,7 @@
 - name: "assert we complain properly if we can't connect to mongo"
   debug: msg="{{ lookup('community.mongodb.mongodb', mongodb_parameters ) }}"
   register: result
-  ignore_errors: yes
+  ignore_errors: true
 
 - name: Assert we fail with the right message if we can't connect to mongodb
   assert:

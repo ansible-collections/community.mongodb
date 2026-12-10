@@ -407,7 +407,7 @@
     login_password: '{{ mongodb_admin_password }}'
     state: "stopped"
   register: myshard
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:
@@ -464,7 +464,7 @@
     login_password: '{{ mongodb_admin_password }}'
     state: "started"
   register: myshard
-  check_mode: yes
+  check_mode: true
 
 - name: Get balancer state
   #command: mongo admin --port 27017 -u "{{ mongodb_admin_user }}" -p "{{ mongodb_admin_password }}" -eval "sh.getBalancerState()"
@@ -522,7 +522,7 @@
     state: started
     mongos_process: "wrong-process-name"
   register: mongos_process
-  ignore_errors: yes
+  ignore_errors: true
 
 - assert:
     that:
@@ -560,7 +560,7 @@
     login_user: "{{ mongodb_admin_user }}"
     login_password: "{{ mongodb_admin_password }}"
     chunksize: 128
-  check_mode: yes
+  check_mode: true
   register: chunk
 
 - assert:
@@ -587,7 +587,7 @@
     login_user: "{{ mongodb_admin_user }}"
     login_password: "{{ mongodb_admin_password }}"
     chunksize: 64
-  check_mode: yes
+  check_mode: true
   register: chunk
 
 - assert:
@@ -617,7 +617,7 @@
       start: "23:00"
       stop: "06:00"
       state: "present"
-  check_mode: yes
+  check_mode: true
   register: window
 
 - assert:
@@ -672,7 +672,7 @@
     login_password: "{{ mongodb_admin_password }}"
     window:
       state: "absent"
-  check_mode: yes
+  check_mode: true
   register: window
 
 - assert:

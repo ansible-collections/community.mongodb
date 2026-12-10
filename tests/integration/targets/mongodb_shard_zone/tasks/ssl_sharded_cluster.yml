@@ -65,18 +65,18 @@
     login_port: "{{ item.port }}"
     login_database: admin
     replica_set: "{{ item.rs }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem.idonotexist"
     members:
       - "localhost:{{ item.port }}"
-    validate: no
+    validate: false
   with_items:
     - { "port": 3001, "rs": "ssl0" }
     - { "port": 3004, "rs": "ssl1" }
     - { "port": 4000, "rs": "sslcfg" }
-  ignore_errors: yes
+  ignore_errors: true
   register: ssl_cert_invalid
 
 - assert:
@@ -95,13 +95,13 @@
     login_port: "{{ item.port }}"
     login_database: admin
     replica_set: "{{ item.rs }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
     members:
       - "localhost:{{ item.port }}"
-    validate: no
+    validate: false
   with_items:
     - { "port": 3001, "rs": "ssl0" }
     - { "port": 3004, "rs": "ssl1" }
@@ -111,7 +111,7 @@
   community.mongodb.mongodb_status:
     login_host: localhost
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -131,7 +131,7 @@
     roles:
       - root
     state: present
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_REQUIRED
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -164,14 +164,14 @@
     login_password: '{{ mongodb_admin_password }}'
     shard: '{{ item.rs }}/localhost:{{ item.port }}'
     state: present
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
   with_items:
     - { "port": 3001, "rs": "ssl0" }
     - { "port": 3004, "rs": "ssl1" }
-  ignore_errors: yes
+  ignore_errors: true
 
 - name: Create index with ssl enabled
   community.mongodb.mongodb_index:
@@ -187,7 +187,7 @@
         options:
           name: myindex
         state: present
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -200,7 +200,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -215,7 +215,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -229,7 +229,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -245,7 +245,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -258,7 +258,7 @@
     login_user: '{{ mongodb_admin_user }}'
     login_password: '{{ mongodb_admin_password }}'
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -266,7 +266,7 @@
     - 3001
     - 3004
   register: stepdown
-  ignore_errors: yes
+  ignore_errors: true
 
 - assert:
     that:
@@ -279,7 +279,7 @@
     login_password: '{{ mongodb_admin_password }}'
     login_host: localhost
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"
@@ -293,7 +293,7 @@
     login_password: '{{ mongodb_admin_password }}'
     login_host: localhost
     login_port: "{{ item }}"
-    ssl: yes
+    ssl: true
     ssl_cert_reqs: CERT_OPTIONAL
     ssl_ca_certs: "{{ remote_tmp_dir }}/ca-chain.pem"
     ssl_certfile: "{{ remote_tmp_dir }}/mongo-client-chain.pem"

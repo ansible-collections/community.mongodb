@@ -38,7 +38,7 @@
 
   tasks:
     #- name: Add EPEL repo to CentOS 7 to allow installing pip package
-    #  become: yes
+    #  become: true
     #  yum:
     #    name: epel-release
     #    state: present
@@ -54,7 +54,7 @@
       ansible.builtin.command: pip install pymongo --break-system-packages
       when:
         - ansible_hostname == "debian12"
-      changed_when: False
+      changed_when: false
 
     - name: Enable mongo auth
       ansible.builtin.include_role:

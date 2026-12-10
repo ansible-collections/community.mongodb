@@ -110,7 +110,7 @@
   service:
     name: "{{ ntp_service }}"
     state: started
-    enabled: yes
+    enabled: true
   tags:
     - "linux"
     - "setup"
@@ -133,7 +133,7 @@
     name: vm.zone_reclaim_mode
     value: "0"
     state: present
-    reload: yes
+    reload: true
   when: not in_docker|bool
   tags:
     - "linux"
@@ -153,7 +153,7 @@
 
 - name: Reload systemd
   systemd:
-    daemon_reexec: yes
+    daemon_reexec: true
   when: thp is changed
   tags:
     - "linux"
@@ -169,7 +169,7 @@
   service:
     name: manage-transparent-huge-pages
     state: started
-    enabled: yes
+    enabled: true
   when: thp.changed
   tags:
     - "linux"

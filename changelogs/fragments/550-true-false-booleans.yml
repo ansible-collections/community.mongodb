@@ -1,0 +1,3 @@
+---
+trivial:
+  - Use lowercase ``true``/``false`` for all boolean values in module documentation, examples, roles and tests, per the Ansible community decision (https://github.com/ansible-collections/community.mongodb/issues/550).

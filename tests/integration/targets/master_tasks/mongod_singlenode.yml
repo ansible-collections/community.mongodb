@@ -50,7 +50,7 @@
     chdir: '{{ remote_tmp_dir }}'
   with_items: '{{ mongodb_nodes | sort }}'
   when: mongod_auth == True
-  ignore_errors: yes
+  ignore_errors: true
 
 - shell: cat mongod{{ item }}/log.log
   args:

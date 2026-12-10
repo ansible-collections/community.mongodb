@@ -125,7 +125,7 @@
     state: present
     mongos_process: "wrong-process-name"
   register: mongos_process
-  ignore_errors: yes
+  ignore_errors: true
 
 - assert:
     that:
@@ -503,7 +503,7 @@
       - db2
       - db3
   register: myshard
-  check_mode: yes
+  check_mode: true
 
 - assert:
     that:

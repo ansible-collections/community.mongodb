@@ -248,7 +248,7 @@
     poll: 99
     interval: 1
   register: bad_status
-  ignore_errors: yes
+  ignore_errors: true
 
 - debug:
     var: bad_status
@@ -300,7 +300,7 @@
     current_replicaset: '{{ mongodb_replicaset3 }}'
 
 - set_fact:
-    mongod_auth: True
+    mongod_auth: true
 
 - name: Launch mongod processes
   include_tasks: mongod_replicaset.yml
@@ -376,7 +376,7 @@
     poll: 3
     interval: 5
   register: bad_status
-  ignore_errors: yes
+  ignore_errors: true
 
 - debug:
     var: bad_status

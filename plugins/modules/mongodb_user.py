@@ -126,7 +126,7 @@ EXAMPLES = '''
     name: bob
     password: 12345
     state: present
-    ssl: True
+    ssl: true
 
 - name: Delete 'burgers' database user with name 'bob'.
   community.mongodb.mongodb_user:

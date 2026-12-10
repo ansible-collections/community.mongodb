@@ -111,7 +111,7 @@
     loop_var: _mongodb_user
   # using loop_control: label does not obscure the password in output for verbosity > 1
   # So, loop over an include where the task name will include the username + db, but the loop var won't print out.
-  no_log: yes
+  no_log: true
   tags:
     - "mongodb"
     - "app_user"
