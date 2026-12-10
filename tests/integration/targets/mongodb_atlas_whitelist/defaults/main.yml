@@ -1,0 +1,11 @@
+---
+# Atlas credentials. In CI these come from tests/integration/integration_config.yml,
+# which .github/workflows/atlas-integration.yml writes from repository secrets
+# (ansible-test passes it into the test container). For a local run with --local
+# they can also be set as environment variables.
+atlas_api_project: "{{ lookup('ansible.builtin.env', 'MONGODB_ATLAS_API_PROJECT') }}"
+atlas_api_user: "{{ lookup('ansible.builtin.env', 'MONGODB_ATLAS_API_USER') }}"
+atlas_api_password: "{{ lookup('ansible.builtin.env', 'MONGODB_ATLAS_API_PASSWORD') }}"
+
+# Makes names unique per run, so runs can't collide and leftovers are traceable.
+atlas_test_id: "{{ lookup('ansible.builtin.env', 'GITHUB_RUN_ID') | default('local', true) }}"
