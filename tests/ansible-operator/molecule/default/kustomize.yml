@@ -11,5 +11,5 @@
   k8s:
     definition: '{{ item }}'
     state: '{{ state }}'
-    wait: yes
+    wait: true
   loop: '{{ resources.stdout | from_yaml_all | list }}'

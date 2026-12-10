@@ -42,7 +42,7 @@ options:
     description:
     - Performs some basic validation on the provided replicaset config.
     type: bool
-    default: yes
+    default: true
   arbiter_at_index:
     description:
     - Identifies the position of the member in the array that is an arbiter.
@@ -53,7 +53,7 @@ options:
       secondary members.
     - When I(settings.chaining_allowed=false), secondaries can replicate only from the primary.
     type: bool
-    default: yes
+    default: true
   heartbeat_timeout_secs:
     description:
     - Number of seconds that the replicaset members wait for a successful heartbeat from each other.
@@ -143,7 +143,7 @@ EXAMPLES = r'''
     login_database: admin
     replica_set: rs0
     members: localhost:3001
-    validate: no
+    validate: false
 
 - name: Ensure replicaset rs1 exists
   community.mongodb.mongodb_replicaset:
@@ -154,7 +154,7 @@ EXAMPLES = r'''
     login_database: admin
     replica_set: rs1
     members: localhost:3002
-    validate: no
+    validate: false
 
 - name: Create a replicaset and use a custom priority for each member
   community.mongodb.mongodb_replicaset:
@@ -227,7 +227,7 @@ EXAMPLES = r'''
     - name: Remove a member from the replicaset
       community.mongodb.mongodb_replicaset:
         replica_set: "rs0"
-        reconfigure: yes
+        reconfigure: true
         members:
            - host: localhost:3001
            - host: localhost:3002
@@ -242,7 +242,7 @@ EXAMPLES = r'''
     - name: Add a member to the replicaset
       community.mongodb.mongodb_replicaset:
         replica_set: "rs0"
-        reconfigure: yes
+        reconfigure: true
         members:
            - host: localhost:3001
            - host: localhost:3002
@@ -261,7 +261,7 @@ EXAMPLES = r'''
     - name: Reconfigure the replicaset - Make member 3004 a normal voting member
       community.mongodb.mongodb_replicaset:
         replica_set: "rs0"
-        reconfigure: yes
+        reconfigure: true
         members:
            - host: localhost:3001
            - host: localhost:3002

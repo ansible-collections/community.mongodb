@@ -23,7 +23,7 @@
       hidden: true
       priority: 0
       votes: 0
-    validate: no
+    validate: false
 
 - name: Add mongodb admin user - rs0
   community.mongodb.mongodb_user:
@@ -84,7 +84,7 @@
     replica_set: "{{ current_replicaset }}"
     validate: "default"
   register: rs_status
-  ignore_errors: yes
+  ignore_errors: true
 
 - assert:
     that:

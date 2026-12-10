@@ -91,7 +91,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 1384
     compact: true
-  check_mode: yes
+  check_mode: true
   register: oplog
 
 - assert:
@@ -138,7 +138,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 1384
     compact: true
-  check_mode: yes
+  check_mode: true
   register: oplog
 
 - assert:
@@ -184,7 +184,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 1384
     compact: true
-  check_mode: yes
+  check_mode: true
   register: oplog
 
 - assert:
@@ -231,7 +231,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 2048
     compact: true
-  check_mode: yes
+  check_mode: true
   register: oplog
 
 - assert:
@@ -280,7 +280,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 1000
     compact: false
-  check_mode: yes
+  check_mode: true
   register: oplog
 
 - assert:
@@ -297,7 +297,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 1000
     compact: true
-  check_mode: no
+  check_mode: false
   register: oplog
 
 - assert:
@@ -314,7 +314,7 @@
     login_password: '{{ mongodb_admin_password }}'
     oplog_size_mb: 1000
     compact: true
-  check_mode: no
+  check_mode: false
   register: oplog
 
 - assert:

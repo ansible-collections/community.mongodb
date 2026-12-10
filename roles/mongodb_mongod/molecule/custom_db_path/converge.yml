@@ -26,7 +26,7 @@
       when: mongosh_package is not defined
 
     - name: Install MongoDB Shell
-      package:
+      ansible.builtin.package:
         name:
           - "{{ mongosh_package }}"
 
@@ -34,7 +34,7 @@
       community.mongodb.mongodb_replicaset:
         login_host: localhost
         replica_set: rs0
-        validate: no
+        validate: false
         members:
           - amazon2023:27017
           - debian12:27017

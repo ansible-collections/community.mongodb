@@ -2,7 +2,7 @@
 - name: Converge
   hosts: localhost
   connection: local
-  gather_facts: no
+  gather_facts: false
   collections:
     - community.kubernetes
 

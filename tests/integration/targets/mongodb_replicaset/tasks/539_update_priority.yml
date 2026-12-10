@@ -74,7 +74,7 @@
   - name: "update replica set - priority"
     community.mongodb.mongodb_replicaset:
       <<: *mongo_parameters
-      reconfigure: yes
+      reconfigure: true
       replica_set: "{{ current_replicaset }}"
       members:
       - host: "localhost:3001"
@@ -112,7 +112,7 @@
   - name: "update replica set - should be no change - priority"
     community.mongodb.mongodb_replicaset:
       <<: *mongo_parameters
-      reconfigure: yes
+      reconfigure: true
       replica_set: "{{ current_replicaset }}"
       members:
       - host: "localhost:3001"

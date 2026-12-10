@@ -21,7 +21,7 @@ options:
     _uri:
         description:
         - MongoDB Connection String URI
-        required: False
+        required: false
         env:
           - name: ANSIBLE_CACHE_PLUGIN_CONNECTION
         ini:

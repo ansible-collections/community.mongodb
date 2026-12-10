@@ -35,7 +35,7 @@ options:
     description:
       - Whitelist entry in Classless Inter-Domain Routing (CIDR) notation.
     type: str
-    required: True
+    required: true
     aliases: [ "cidrBlock" ]
   comment:
     description:

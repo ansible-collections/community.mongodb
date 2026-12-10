@@ -9,16 +9,16 @@ options:
   ssl:
     description:
     - Whether to use an SSL connection when connecting to the database.
-    required: no
+    required: false
     type: bool
-    default: no
+    default: false
     aliases:
       - tls
   ssl_cert_reqs:
     description:
     - Specifies whether a certificate is required from the other side of the connection,
       and whether it will be validated if provided.
-    required: no
+    required: false
     type: str
     default: 'CERT_REQUIRED'
     choices:
@@ -30,38 +30,38 @@ options:
   ssl_ca_certs:
     description:
       - The ssl_ca_certs option takes a path to a CA file.
-    required: no
+    required: false
     type: str
     aliases:
       - tlsCAFile
   ssl_crlfile:
     description:
       - The ssl_crlfile option takes a path to a CRL file.
-    required: no
+    required: false
     type: str
   ssl_certfile:
     description:
       - Present a client certificate using the ssl_certfile option.
-    required: no
+    required: false
     type: str
     aliases:
       - tlsCertificateKeyFile
   ssl_keyfile:
     description:
       - Private key for the client certificate.
-    required: no
+    required: false
     type: str
   ssl_pem_passphrase:
     description:
       - Passphrase to decrypt encrypted private keys.
-    required: no
+    required: false
     type: str
     aliases:
       - tlsCertificateKeyFilePassword
   auth_mechanism:
     description:
       - Authentication type.
-    required: no
+    required: false
     type: str
     choices:
       - 'SCRAM-SHA-256'
@@ -73,7 +73,7 @@ options:
     description:
       - Additional connection options.
       - Supply as a list of dicts or strings containing key value pairs seperated with '='.
-    required: no
+    required: false
     type: list
     elements: raw
 '''

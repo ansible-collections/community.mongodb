@@ -38,11 +38,11 @@ options:
     database:
         description:
             - Name of the database which the query will be made
-        required: True
+        required: true
     collection:
         description:
             - Name of the collection which the query will be made
-        required: True
+        required: true
     filter:
         description:
             - Criteria of the output
@@ -93,10 +93,10 @@ EXAMPLES = '''
       #optional
       connection_string: "mongodb://localhost/"
       # connection_string: "mongodb://username:password@my.server.com:27017/"
-      # extra_connection_parameters: { "ssl" : True , "ssl_certfile": /etc/self_signed_certificate.pem" }
+      # extra_connection_parameters: { "ssl" : true , "ssl_certfile": /etc/self_signed_certificate.pem" }
       #optional query  parameters, we accept any parameter from the normal mongodb query.
       # filter:  { "hostname": "u18" }
-      projection: { "pid": True    , "_id" : False , "hostname" : True }
+      projection: { "pid": true    , "_id" : false , "hostname" : true }
       skip: 0
       limit: 1
       sort:  [ [ "startTime" , "ASCENDING" ] , [ "age", "DESCENDING" ] ]
@@ -112,7 +112,7 @@ EXAMPLES = '''
           collection: "startup_log"
           connection_string: "mongodb://localhost/"
           limit: 1
-          projection: { "cmdline.storage": True }
+          projection: { "cmdline.storage": true }
 
       # lookup syntax, does the same as below
     - debug: msg="The hostname is {{ item.hostname }} and the pid is {{ item.pid }}"
@@ -132,7 +132,7 @@ EXAMPLES = '''
           collection: "startup_log"
           connection_string: "mongodb://localhost/"
           limit: 1
-          projection: { "pid": True    , "hostname": True , "buildinfo.version": True }
+          projection: { "pid": true    , "hostname": true , "buildinfo.version": true }
 
     # Please notice this specific query may result more than one result. This is expected
     - name: "Shows the whole output from mongodb"

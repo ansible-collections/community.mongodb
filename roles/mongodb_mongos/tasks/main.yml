@@ -19,7 +19,7 @@
 - name: Create mongodb_group
   group:
     name: "{{ mongodb_group }}"
-    system: yes
+    system: true
   tags:
     - "linux"
     - "setup"
@@ -29,8 +29,8 @@
   user:
     name: "{{ mongodb_user }}"
     group: "{{ mongodb_group }}"
-    system: yes
-    createhome: no
+    system: true
+    createhome: false
   tags:
     - "linux"
     - "setup"
@@ -54,7 +54,7 @@
   file:
     path: /usr/local/bin/
     state: directory
-    recurse: yes
+    recurse: true
   tags:
     - "setup"
     - "mongodb"
@@ -83,7 +83,7 @@
 
 - name: Run systemctl daemon-reload
   systemd:
-    daemon_reload: yes
+    daemon_reload: true
   when: sysd is changed
   tags:
     - "setup"
@@ -116,7 +116,7 @@
   service:
     name: "{{ mongos_service }}"
     state: started
-    enabled: yes
+    enabled: true
   tags:
     - "setup"
     - "mongodb"
