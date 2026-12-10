@@ -69,7 +69,7 @@ jobs:
           PY
 
       - name: Run Atlas integration tests
-        run: ansible-test integration --docker default -v --color mongodb_atlas_user mongodb_atlas_whitelist
+        run: ansible-test integration --docker default -v --color yes mongodb_atlas_user mongodb_atlas_whitelist
 
       - name: Remove Atlas credentials
         if: always()
