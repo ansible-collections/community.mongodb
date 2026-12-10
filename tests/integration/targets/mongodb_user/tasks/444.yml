@@ -90,9 +90,10 @@
     login_user: "{{ mongodb_admin_user }}"
     login_password: "{{ mongodb_admin_password }}"
     login_port: 3001
+    db: admin
     ssl: true
     ssl_ca_certs: /tmp/certs44/mongodb-cert.crt
-    eval: "printjson(db.getUser('{{ mongodb_admin_user }}'))"
+    eval: "db.getUser('{{ mongodb_admin_user }}')"
     transform: "raw"
     debug: true
   register: admin_myuser
