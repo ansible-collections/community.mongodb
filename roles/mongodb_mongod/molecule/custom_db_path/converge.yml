@@ -26,7 +26,7 @@
       when: mongosh_package is not defined
 
     - name: Install MongoDB Shell
-      package:
+      ansible.builtin.package:
         name:
           - "{{ mongosh_package }}"
 
