@@ -83,7 +83,9 @@ class AtlasAPIObject:
 
         content = ""
         error = ""
-        if rsp and info["status"] not in (204, 404):
+        # On HTTP errors fetch_url returns the HTTPError as rsp, with its body
+        # already read into info["body"], so only parse rsp on success.
+        if rsp and 200 <= info["status"] < 400 and info["status"] != 204:
             content = json.loads(rsp.read())
         if info["status"] >= 400:
             try:
@@ -316,7 +318,9 @@ class AtlasAPIObjectV2(AtlasAPIObject):
 
         content = ""
         error = ""
-        if rsp and info["status"] not in (204, 404):
+        # On HTTP errors fetch_url returns the HTTPError as rsp, with its body
+        # already read into info["body"], so only parse rsp on success.
+        if rsp and 200 <= info["status"] < 400 and info["status"] != 204:
             content = json.loads(rsp.read())
         if info["status"] >= 400:
             try:
