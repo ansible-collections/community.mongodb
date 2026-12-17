@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - mongodb_atlas_cluster, mongodb_atlas_ldap_user, mongodb_atlas_oidc_user, mongodb_atlas_user, mongodb_atlas_whitelist, mongodb_atlas_federation_role_mapping - report Atlas API errors such as HTTP 401 or 409 with their reason and detail, instead of failing with a JSON decoding traceback (https://github.com/ansible-collections/community.mongodb/issues/744).

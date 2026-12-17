@@ -4,3 +4,4 @@ venv/*
 tests/output/*
 **/__pycache__/*
 .idea/*
+tests/integration/integration_config.yml
