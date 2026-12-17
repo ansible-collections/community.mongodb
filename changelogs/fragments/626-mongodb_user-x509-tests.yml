@@ -1,0 +1,3 @@
+---
+trivial:
+  - mongodb_user - give the x.509 integration test server certificate its own O and OU so MongoDB 7.0+ accepts the client certificate users, and run the test on all MongoDB versions (https://github.com/ansible-collections/community.mongodb/issues/626).
