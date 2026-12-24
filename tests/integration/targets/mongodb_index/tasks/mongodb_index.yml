@@ -845,3 +845,190 @@
       - "result.changed"
       - "result.indexes_created|length == 2"
       - "result.indexes_dropped|length == 5"
+
+# changed has to cover all indexes in the list, not only the last one
+- name: Create the index that has to be there already
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_last"
+        keys:
+          changed_last: 1
+        state: present
+  register: result
+
+- assert:
+    that:
+      - "result is changed"
+      - "result.indexes_created == ['newdb.test.changed_last']"
+      - "result.indexes_dropped == []"
+
+- name: Create an index, the last one in the list is there already (check mode)
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_first"
+        keys:
+          changed_first: 1
+        state: present
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_last"
+        keys:
+          changed_last: 1
+        state: present
+  check_mode: true
+  register: result
+
+- assert:
+    that:
+      - "result is changed"
+      - "result.indexes_created == ['newdb.test.changed_first']"
+      - "result.indexes_dropped == []"
+
+- name: Create an index, the last one in the list is there already
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_first"
+        keys:
+          changed_first: 1
+        state: present
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_last"
+        keys:
+          changed_last: 1
+        state: present
+  register: result
+
+- assert:
+    that:
+      - "result is changed"
+      - "result.indexes_created == ['newdb.test.changed_first']"
+      - "result.indexes_dropped == []"
+
+- name: Create the same indexes again
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_first"
+        keys:
+          changed_first: 1
+        state: present
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_last"
+        keys:
+          changed_last: 1
+        state: present
+  register: result
+
+- assert:
+    that:
+      - "result is not changed"
+      - "result.indexes_created == []"
+      - "result.indexes_dropped == []"
+
+- name: Drop an index, the last one in the list is absent already (check mode)
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_first"
+        state: absent
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_missing"
+        state: absent
+  check_mode: true
+  register: result
+
+- assert:
+    that:
+      - "result is changed"
+      - "result.indexes_created == []"
+      - "result.indexes_dropped == ['newdb.test.changed_first']"
+
+- name: Drop an index, the last one in the list is absent already
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_first"
+        state: absent
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_missing"
+        state: absent
+  register: result
+
+- assert:
+    that:
+      - "result is changed"
+      - "result.indexes_created == []"
+      - "result.indexes_dropped == ['newdb.test.changed_first']"
+
+- name: Drop the same indexes again
+  community.mongodb.mongodb_index:
+    login_port: 3001
+    login_user: '{{ mongodb_admin_user }}'
+    login_password: '{{ mongodb_admin_password }}'
+    login_database: "admin"
+    indexes:
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_first"
+        state: absent
+      - database: "newdb"
+        collection: "test"
+        options:
+          name: "changed_missing"
+        state: absent
+  register: result
+
+- assert:
+    that:
+      - "result is not changed"
+      - "result.indexes_created == []"
+      - "result.indexes_dropped == []"

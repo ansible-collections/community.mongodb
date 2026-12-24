@@ -341,7 +341,7 @@ def main():
     # Pre flight checks done
     indexes_created = []
     indexes_dropped = []
-    changed = None
+    changed = False
     for i in indexes:
         try:
             idx = index_exists(client, i["database"], i["collection"], i["options"]["name"])
@@ -349,9 +349,7 @@ def main():
             module.fail_json(msg="Could not determine index status: {0}".format(str(excep)))
         if module.check_mode:
             if idx:
-                if i["state"] == "present":
-                    changed = False
-                elif i["state"] == "absent":
+                if i["state"] == "absent":
                     indexes_dropped.append("{0}.{1}.{2}".format(i["database"],
                                                                 i["collection"],
                                                                 i["options"]["name"]))
@@ -362,13 +360,9 @@ def main():
                                                                 i["collection"],
                                                                 i["options"]["name"]))
                     changed = True
-                elif i["state"] == "absent":
-                    changed = False
         else:
             if idx:
-                if i["state"] == "present":
-                    changed = False
-                elif i["state"] == "absent":
+                if i["state"] == "absent":
                     try:
                         drop_index(client, i["database"], i["collection"],
                                    i["options"]["name"])
@@ -393,8 +387,6 @@ def main():
                         changed = True
                     except Exception as excep:
                         module.fail_json(msg="Error creating index: {0}".format(str(excep)))
-                elif i["state"] == "absent":
-                    changed = False
 
     module.exit_json(changed=changed,
                      indexes_created=indexes_created,
