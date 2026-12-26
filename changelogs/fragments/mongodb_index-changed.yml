@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - mongodb_index - Report ``changed`` when any index in ``indexes`` was created or dropped, not only when the last one was.
