@@ -1,3 +1,3 @@
 ---
 bugfixes:
-  - mongodb lookup - convert timezone-aware datetimes returned by PyMongo to Unix timestamps.
+  - mongodb lookup - convert timezone-aware datetimes returned by PyMongo to Unix timestamps (https://github.com/ansible-collections/community.mongodb/pull/772).
