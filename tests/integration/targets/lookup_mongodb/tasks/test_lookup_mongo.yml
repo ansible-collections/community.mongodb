@@ -52,4 +52,32 @@
     that:
     - "(result.msg |int) > 0"
 
+- name: Read startup timestamp with naive datetimes
+  set_fact:
+    naive_datetimes: >-
+      {{ query('community.mongodb.mongodb', {
+        'database': mongodb_parameters.database,
+        'collection': mongodb_parameters.collection,
+        'connection_string': mongodb_parameters.connection_string,
+        'limit': 1
+      }) }}
+
+- name: Read the same timestamp with timezone-aware datetimes
+  set_fact:
+    aware_datetimes: >-
+      {{ query('community.mongodb.mongodb', {
+        'database': mongodb_parameters.database,
+        'collection': mongodb_parameters.collection,
+        'connection_string': mongodb_parameters.connection_string,
+        'limit': 1,
+        'extra_connection_parameters': {'tz_aware': true}
+      }) }}
+
+- name: Both datetime representations convert to the same epoch
+  assert:
+    that:
+    - naive_datetimes | length == 1
+    - naive_datetimes[0].startTime is number
+    - aware_datetimes == naive_datetimes
+
 - include_tasks: mongod_teardown.yml
