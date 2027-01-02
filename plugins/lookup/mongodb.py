@@ -215,8 +215,9 @@ class LookupModule(LookupBase):
                 new_dict[key] = self.convert_mongo_result_to_valid_json(value)
             return new_dict
         elif isinstance(result, datetime.datetime):
-            # epoch
-            return (result - datetime.datetime(1970, 1, 1)). total_seconds()
+            # PyMongo returns naive UTC by default, or offset-aware datetimes with tz_aware.
+            offset = result.utcoffset() or datetime.timedelta()
+            return (result.replace(tzinfo=None) - datetime.datetime(1970, 1, 1) - offset).total_seconds()
         else:
             # failsafe
             return u"{0}".format(result)
